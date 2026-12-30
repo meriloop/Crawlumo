@@ -1,0 +1,42 @@
+name: Crawlumo audit
+description: Check an authorized page or offline snapshot and enforce an evidence threshold
+inputs:
+  url:
+    description: Full public page URL
+    required: true
+  snapshot:
+    description: Optional path to a trusted snapshot in the checked-out workspace
+    default: ""
+  fail-on:
+    description: blocker, fail or unknown
+    default: blocker
+outputs:
+  report:
+    description: Runner-local report directory
+    value: ${{ steps.audit.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - id: audit
+      shell: bash
+      env:
+        AUDIT_URL: ${{ inputs.url }}
+        AUDIT_SNAPSHOT: ${{ inputs.snapshot }}
+        AUDIT_THRESHOLD: ${{ inputs.fail-on }}
+      run: |
+        set -euo pipefail
+        case "$AUDIT_URL" in https://*) ;; *) echo 'Expected HTTPS URL' >&2; exit 2 ;; esac
+        case "$AUDIT_THRESHOLD" in blocker|fail|unknown) ;; *) exit 2 ;; esac
+        work="$(mktemp -d "$RUNNER_TEMP/crawlumo.XXXXXXXX")"
+        python -m venv "$work/venv"
+        py="$work/venv/bin/python"
+        "$py" -I -m pip install --upgrade pip
+        "$py" -I -m pip install "$GITHUB_ACTION_PATH"
+        args=(page "$AUDIT_URL" --fail-on "$AUDIT_THRESHOLD" --out "$work/report")
+        if [[ -n "$AUDIT_SNAPSHOT" ]]; then
+          path="$(realpath -e -- "$AUDIT_SNAPSHOT")"
+          [[ -f "$path" && "$path" == "$GITHUB_WORKSPACE/"* ]] || exit 2
+          args+=(--snapshot "$path")
+        fi
+        echo "report=$work/report" >> "$GITHUB_OUTPUT"
+        "$py" -I -m crawlumo "${args[@]}"

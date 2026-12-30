@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "crawlumo": {
+      "command": "crawlumo",
+      "args": [
+        "mcp",
+        "--allow-origin",
+        "https://example.org",
+        "--bridge-url",
+        "https://example.org/",
+        "--neo-port",
+        "9200",
+        "--playwright-mcp",
+        "/path/to/node_modules/@playwright/mcp/cli.js",
+        "--devtools-mcp",
+        "/path/to/node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js"
+      ]
+    }
+  }
+}

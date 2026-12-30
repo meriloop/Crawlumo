@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a new check or improvement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What decision would this help someone make?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observable evidence and a counterexample
+      description: Use synthetic, public-safe examples.
+    validations:
+      required: true

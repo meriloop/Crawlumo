@@ -1,0 +1,22 @@
+{
+  "https://quiettime.example/robots.txt": {
+    "status": 200,
+    "text": "User-agent: OAI-SearchBot\nAllow: /"
+  },
+  "https://quiettime.example/": {
+    "status": 200,
+    "text": "<html lang=\"en\"><head><title>Quiet Time · scheduling for studios</title><meta name=\"description\" content=\"Quiet Time · scheduling for studios\">\n    <link rel=\"canonical\" href=\"https://quiettime.example/\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"name\": \"Quiet Time\"}, {\"@type\": \"SoftwareApplication\", \"name\": \"Quiet Time\"}]}</script></head>\n    <body><header>Quiet Time</header><nav><a href=\"/\">Quiet Time · scheduling for studios</a><a href=\"/guide\">How to reschedule a class</a><a href=\"/help\">Export and support</a><a href=\"/about\">About the team</a></nav><main><h1>Quiet Time · scheduling for studios</h1><p>Quiet Time — scheduling for small dance and yoga studios.</p><form action=\"/help\"><input name=\"q\" aria-label=\"Search help\"><button>Search</button></form></main></body></html>"
+  },
+  "https://quiettime.example/guide": {
+    "status": 200,
+    "text": "<html lang=\"en\"><head><title>How to reschedule a class</title><meta name=\"description\" content=\"How to reschedule a class\">\n    <link rel=\"canonical\" href=\"https://quiettime.example/guide\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"name\": \"Quiet Time\"}, {\"@type\": \"Article\", \"headline\": \"How to reschedule a class\", \"author\": {\"@type\": \"Organization\", \"name\": \"Quiet Time\"}}]}</script></head>\n    <body><header>Quiet Time</header><nav><a href=\"/\">Quiet Time · scheduling for studios</a><a href=\"/guide\">How to reschedule a class</a><a href=\"/help\">Export and support</a><a href=\"/about\">About the team</a></nav><main><h1>How to reschedule a class</h1><p>An administrator can reschedule a class at least two hours before it starts.</p><time datetime=\"2026-11-12\">12 November</time></main></body></html>"
+  },
+  "https://quiettime.example/help": {
+    "status": 200,
+    "text": "<html lang=\"en\"><head><title>Export and support</title><meta name=\"description\" content=\"Export and support\">\n    <link rel=\"canonical\" href=\"https://quiettime.example/help\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"name\": \"Quiet Time\"}, {\"@type\": \"FAQPage\"}]}</script></head>\n    <body><header>Quiet Time</header><nav><a href=\"/\">Quiet Time · scheduling for studios</a><a href=\"/guide\">How to reschedule a class</a><a href=\"/help\">Export and support</a><a href=\"/about\">About the team</a></nav><main><h1>Export and support</h1><p>Open the calendar and select the Export to CSV option.</p></main></body></html>"
+  },
+  "https://quiettime.example/about": {
+    "status": 200,
+    "text": "<html lang=\"en\"><head><title>About the team</title><meta name=\"description\" content=\"About the team\">\n    <link rel=\"canonical\" href=\"https://quiettime.example/about\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"name\": \"Quiet Time\"}]}</script></head>\n    <body><header>Quiet Time</header><nav><a href=\"/\">Quiet Time · scheduling for studios</a><a href=\"/guide\">How to reschedule a class</a><a href=\"/help\">Export and support</a><a href=\"/about\">About the team</a></nav><main><h1>About the team</h1><p>The Quiet Time team has developed the service since 2024.</p></main></body></html>"
+  }
+}

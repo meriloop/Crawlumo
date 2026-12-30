@@ -1,0 +1,21 @@
+name: Incorrect result
+description: Report a false positive, missed check or broken workflow
+title: "[Audit] "
+body:
+  - type: markdown
+    attributes:
+      value: Use a minimal fictional example. For security issues use private reporting. Never upload private reports, tokens or customer data.
+  - type: textarea
+    id: input
+    attributes:
+      label: Version, platform and reproduction steps
+      description: Include a sanitized command or a minimal .example snapshot.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed and expected results
+      description: Include the rule identifier, scope and evidence when relevant.
+    validations:
+      required: true

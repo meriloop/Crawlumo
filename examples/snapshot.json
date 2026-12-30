@@ -1,0 +1,9 @@
+{
+  "https://shop.example/robots.txt": {
+    "status": 404
+  },
+  "https://shop.example/lamps/l1": {
+    "status": 200,
+    "text": "<html lang=\"en\"><head><link rel=\"canonical\" href=\"https://shop.example/lamps/l1\">\n <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Product\", \"sku\": \"L1\", \"name\": \"Arc lamp\", \"offers\": {\"@id\": \"#offer\"}}, {\"@type\": \"Offer\", \"@id\": \"#offer\", \"price\": \"39\", \"priceCurrency\": \"USD\", \"availability\": \"InStock\"}]}</script></head><body>\n <main data-market=\"EU\" data-tax=\"included\" data-unit=\"each\" data-sku=\"L1\"><h1>Arc lamp</h1><span class=\"price\">29 EUR</span>\n <span class=\"stock\">InStock</span><button>Add to cart</button></main></body></html>"
+  }
+}

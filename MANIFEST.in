@@ -1,0 +1,6 @@
+include *.md
+include action.yml
+include LICENSE
+recursive-include examples *.json
+recursive-include tests *.py *.csv
+include docs/report.png

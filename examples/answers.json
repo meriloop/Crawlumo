@@ -1,0 +1,16 @@
+[
+  {
+    "panel": "demo-v1",
+    "question": "What does the Arc lamp cost?",
+    "model": "Example A",
+    "locale": "en",
+    "region": "EU",
+    "date": "2026-12-02",
+    "trial": "1",
+    "status": "observed",
+    "mentioned": true,
+    "sources": [
+      "https://shop.example/lamps/l1"
+    ]
+  }
+]

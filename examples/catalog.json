@@ -1,0 +1,13 @@
+{
+  "https://shop.example/lamps/l1": {
+    "sku": "L1",
+    "locale": "en",
+    "market": "EU",
+    "tax": "included",
+    "unit": "each",
+    "version": "sample-1",
+    "price": "29",
+    "currency": "EUR",
+    "stock": "InStock"
+  }
+}

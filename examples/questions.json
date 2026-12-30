@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Who is the service for?",
+    "terms": [
+      "scheduling",
+      "studios"
+    ]
+  },
+  {
+    "question": "Can I reschedule a class?",
+    "terms": [
+      "reschedule",
+      "class",
+      "hours"
+    ]
+  },
+  {
+    "question": "How do I export the schedule?",
+    "terms": [
+      "export",
+      "CSV"
+    ]
+  },
+  {
+    "question": "Where are backups stored?",
+    "terms": [
+      "backup",
+      "copies",
+      "stored"
+    ]
+  }
+]

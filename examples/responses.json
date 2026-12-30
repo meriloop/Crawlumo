@@ -1,0 +1,80 @@
+[
+  {
+    "panel": "fiction-1",
+    "locale": "en",
+    "region": "unknown",
+    "origin": "synthetic",
+    "mode": "search",
+    "model": "Training example",
+    "version": "demo",
+    "trial": "1",
+    "date": "2026-11-10",
+    "status": "observed",
+    "question": "Which scheduling service works for a dance studio?",
+    "text": "Studio Rhythm.",
+    "citations": [
+      "https://rhythm.example/"
+    ]
+  },
+  {
+    "panel": "fiction-1",
+    "locale": "en",
+    "region": "unknown",
+    "origin": "synthetic",
+    "mode": "search",
+    "model": "Training example",
+    "version": "demo",
+    "trial": "1",
+    "date": "2026-11-12",
+    "status": "observed",
+    "question": "Which scheduling service works for a dance studio?",
+    "text": "Quiet Time and Studio Rhythm. See https://hall.example/",
+    "citations": [
+      "https://quiettime.example/",
+      "https://directory.example/dance"
+    ]
+  },
+  {
+    "panel": "fiction-1",
+    "locale": "en",
+    "region": "unknown",
+    "origin": "synthetic",
+    "mode": "search",
+    "model": "Training example",
+    "version": "demo",
+    "trial": "1",
+    "date": "2026-11-12",
+    "status": "observed",
+    "question": "How late can I reschedule a class with Quiet Time?",
+    "text": "In Quiet Time a class must be rescheduled at least one day in advance.",
+    "review": {
+      "reviewer": "Example annotation",
+      "version": "demo",
+      "context_id": "b6582ea4ce8ac4960a8db2e0a75264824ff5fd3eefb4d93ac57eaa8a66d3dc0a",
+      "result": {
+        "verdict": "conflict",
+        "block": 6,
+        "page_quote": "An administrator can reschedule a class at least two hours before it starts.",
+        "answer_quote": "In Quiet Time a class must be rescheduled at least one day in advance."
+      }
+    },
+    "citations": []
+  },
+  {
+    "panel": "fiction-1",
+    "locale": "en",
+    "region": "unknown",
+    "origin": "synthetic",
+    "mode": "search",
+    "model": "Training example",
+    "version": "demo",
+    "trial": "2",
+    "date": "2026-11-12",
+    "status": "observed",
+    "question": "How late can I reschedule a class with Quiet Time?",
+    "text": "Check the instructions for the exact terms.",
+    "citations": [
+      "https://quiettime.example/guide"
+    ]
+  }
+]

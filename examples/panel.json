@@ -1,0 +1,30 @@
+{
+  "panel": "fiction-1",
+  "locale": "en",
+  "region": "unknown",
+  "brands": [
+    {
+      "name": "Quiet Time",
+      "domain": "quiettime.example"
+    },
+    {
+      "name": "Studio Rhythm",
+      "domain": "rhythm.example"
+    },
+    {
+      "name": "Nearby Hall",
+      "domain": "hall.example"
+    }
+  ],
+  "questions": [
+    {
+      "question": "Which scheduling service works for a dance studio?",
+      "kind": "category"
+    },
+    {
+      "question": "How late can I reschedule a class with Quiet Time?",
+      "kind": "brand",
+      "evidence": "two hours"
+    }
+  ]
+}

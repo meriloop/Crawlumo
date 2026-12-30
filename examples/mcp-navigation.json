@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "crawlumo": {
+      "command": "crawlumo",
+      "args": ["mcp", "--interact", "--observe-origin", "http://localhost:3000"]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-12",
+  "locale": "en",
+  "region": "unknown",
+  "synthetic": true,
+  "question": "Which scheduling app suits a small studio?",
+  "brands": [
+    {
+      "name": "Quiet Time",
+      "domain": "quiettime.example"
+    },
+    {
+      "name": "Studio Rhythm",
+      "domain": "rhythm.example"
+    }
+  ],
+  "answers": [
+    {
+      "provider": "ChatGPT",
+      "signal": "Example panel",
+      "text": "I recommend Quiet Time, because setup is simple.",
+      "citations": [
+        "https://quiettime.example/"
+      ]
+    },
+    {
+      "provider": "Perplexity",
+      "signal": "Example panel",
+      "text": "I recommend Studio Rhythm, because it has a free plan.",
+      "citations": [
+        "https://directory.example/studios"
+      ]
+    },
+    {
+      "provider": "Gemini",
+      "signal": "Example panel",
+      "text": "I recommend Quiet Time, because setup is simple.",
+      "citations": [
+        "https://quiettime.example/"
+      ]
+    },
+    {
+      "provider": "Qwen",
+      "signal": "Example panel",
+      "text": "I recommend Studio Rhythm, because it has a free plan.",
+      "citations": [
+        "https://directory.example/studios"
+      ]
+    }
+  ]
+}

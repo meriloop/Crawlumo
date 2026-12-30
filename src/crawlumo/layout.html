@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Crawlumo · Website audit for AI</title>
+<style>
+:root{--ink:#26251f;--soft:#625c51;--blue:#88431f;--line:#e4ded3;--green:#13745f;--red:#b34227;--gold:#e6ab39}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;color:var(--ink);background:#f4f6fb;font:15px/1.55 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+main,.top{width:min(1140px,93%);margin:auto}.top,nav,.tools,.line,.meta,.pills{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.top,.line,.meta{justify-content:space-between}.top{padding:22px 0}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:750;letter-spacing:-1px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,select,input,.btn{background:white;color:inherit;border:1px solid #c7cfdf;border-radius:10px;padding:11px 15px;font:inherit;max-width:100%}button,.btn{cursor:pointer;font-weight:600}button:hover,.btn:hover{border-color:var(--blue)}.primary{color:white;background:var(--blue);border-color:transparent}input{flex:1;min-width:165px}
+.hero{background:#ead1a7;color:#241f17;border-radius:22px;padding:clamp(20px,4vw,46px);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 91% 30%,transparent 0 20px,#6f9cff25 21px 22px,transparent 23px 38px);mask-image:linear-gradient(90deg,transparent 35%,black);pointer-events:none}
+.hero>*{position:relative}.hero small{color:#b6cbfc}.hero p{color:#dce6ff;max-width:760px;margin-bottom:20px}small,.eyebrow{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(30px,4.5vw,55px);line-height:1.1;letter-spacing:-.045em;margin:12px 0}h2{font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.035em;margin:36px 0 15px}h3{font-size:18px;letter-spacing:-.02em}
+.stats,.grid,.profiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}.stats{margin:24px 0 0}.stat{background:#ffffff0e;border:1px solid #ffffff2e;padding:14px 18px;border-radius:13px;color:#d5e1ff}.stat strong{display:block;color:white;font-size:32px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.25}.danger strong{color:#ffafa3}.good strong{color:#81e9d7}
+nav{margin:16px 0 25px;gap:8px}nav a{padding:7px 13px;background:white;border-radius:22px;font-weight:600;font-size:14px;border:1px solid var(--line)}
+.panel,article,.answer,.tile,.profiles section{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,25px);margin-bottom:14px}
+.tile{margin:0;padding:18px}.tile .line{align-items:start}.tile h3{margin:0}.tile p,.sub,.muted{font-size:14px;color:var(--soft)}
+.bar{display:flex;height:8px;border-radius:8px;overflow:hidden;background:#dce3ee;margin:15px 0 12px;gap:2px}.bar i{background:var(--green)}.bar i:nth-child(2){background:var(--red)}.bar i:nth-child(3){background:var(--gold)}
+.value{font-size:27px;font-weight:700;line-height:1.1}.pills{font-size:13px;color:var(--soft);gap:14px;margin-bottom:15px}.pills span:before{display:inline-block;content:"";width:9px;height:9px;border-radius:3px;background:var(--green);margin-right:6px}.pills span:nth-child(2):before{background:var(--red)}.pills span:nth-child(3):before{background:var(--gold)}
+b{display:inline-block;background:#ebeff5;border-radius:6px;padding:3px 8px;font-size:13px;font-weight:650;margin-right:5px}
+.fail,.flag{background:#ffebe7;color:#a02d21}.pass{background:#dff6ed;color:#005f50}.unknown{background:#fff1cb;color:#75510d}
+summary{cursor:pointer;padding:13px 0}details{border-top:1px solid var(--line)}details:first-child{border:0}details p{margin:5px 0 12px}details details{margin:5px 0}summary:hover{color:var(--blue)}pre{white-space:pre-wrap;font:13px/1.6 monospace;background:#f3f6fa;padding:13px;max-height:420px;overflow:auto}
+.task summary{font-size:16px;font-weight:600}.task summary small{float:right;margin-top:5px}.proof,.proposal,blockquote{background:#faf4e8;padding:14px 18px;border-radius:10px;margin:12px 0}.proof{border-left:3px solid #b8894b}
+.tools{margin:15px 0}article h2{font-size:20px;margin:7px 0 16px}article .profiles{gap:7px;margin:15px 0}article .profiles section{font-size:13px;padding:10px;background:#f4f7fc;margin:0}.flag{padding:7px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;margin-bottom:15px}td,th{padding:10px;border-bottom:1px solid var(--line)}
+footer{font-size:13px;color:var(--soft);margin:35px 0}meter{width:130px} [hidden]{display:none!important}
+@media(max-width:680px){.stats,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{font-size:12px;padding:10px}.stat strong{font-size:24px}.top{padding:14px 0}.brand{font-size:19px}.tile{padding:13px}.tile h3{font-size:15px}.tile p,.tile .sub{font-size:12px}.task summary small{float:none;display:block}td,th{padding:5px;font-size:12px}.tools{gap:7px}input,select,button,.btn{font-size:14px;padding:10px}nav a{font-size:13px}.hero small{font-size:10px}}
+@media print{.tools,nav,input,button,.btn{display:none}body{background:white;color:black;font-size:11pt}.panel,article{padding:12px}pre{max-height:none}details,.tile{break-inside:avoid}details details:not([data-status=fail]):not(.response){display:none}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.pair>div{background:#edf2ff;border-radius:12px;padding:15px}.pair>div+div{background:#e4f6ef}.verbatim{white-space:pre-wrap;padding:14px;background:#f5f6fa;border-radius:12px;margin-bottom:15px}.track{height:6px;background:#e6edff;border-radius:4px;margin-top:6px;overflow:hidden}.track i{display:block;background:#364bde;height:100%}.transcript summary{font-weight:600}.transcript details[open]{padding-bottom:15px}.transcript details[open] summary{color:#3146ba}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.rivals{font-size:12px}.rivals td,.rivals th{font-size:11px;padding:4px}}
+.row-study{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding:14px 0;font-size:14px}.distribution{background:#f2f4fa;display:flex;height:9px;overflow:hidden;border-radius:4px;margin:5px 0 7px}.distribution .match{background:#13745f}.distribution .conflict{background:#d14a39}.distribution .unclear{background:#e6ab39}.distribution .unreviewed{background:#a5b4c9}@media(max-width:800px){.row-study{grid-template-columns:1fr}}
+body{background:#f8f6f1;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#26251f}
+main,.top{width:min(1090px,93%)}.brand{font-size:21px;letter-spacing:-.8px}.top{padding:16px 0}
+.top .tools{margin:0}.top button,button#print{font-size:13px;border-radius:24px;padding:9px 17px;background:#24241e;color:white;border:0}
+.hero{background:radial-gradient(ellipse at 92% 76%,#d4924570,transparent 45%),radial-gradient(ellipse at 75% -20%,#f7e4bb,transparent 63%),#ead1a7;border-radius:25px;padding:clamp(20px,3.5vw,40px);box-shadow:0 12px 32px #61431810}
+.hero .stat strong{color:#241f17}.hero:before{display:none}.hero .weave{position:absolute;inset:0 0 auto auto;width:57%;height:85%;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 42%),linear-gradient(to bottom,transparent 45px,#000 86px);mask-composite:intersect}
+.hero h1{font-weight:700;font-size:clamp(32px,5vw,58px);margin:17px 0 9px;letter-spacing:-.042em}
+.hero p{color:#423627;max-width:64%;font-size:16px}.hero small{color:#655136;letter-spacing:.13em;font-size:11px}
+.stats{gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin:29px 0 0}
+.stat{color:#4c4233;background:linear-gradient(115deg,#fffdf8cf,#fffaf090);backdrop-filter:blur(16px);border-color:#ffffffaf;border-radius:16px;padding:15px 20px;font-size:14px}
+.stat strong{font-size:32px;font-weight:600;letter-spacing:-1px;margin-bottom:4px}.hero .stat.good strong{color:#086351}.hero .stat.danger strong{color:#a03616}
+nav{gap:6px;margin:18px 0 29px}nav a{background:none;border:none;color:#554e42;padding:8px 13px;font-size:14px}nav a:first-child,nav a:hover{color:#45321e;background:#eadbc2;text-decoration:none}
+h2{font-weight:600;margin-top:26px}.panel,article,.tile,.answer{border:1px solid #e6dfd3;box-shadow:0 3px 10px #46341806;border-radius:18px}
+.task summary b{border-radius:7px;font-weight:600;padding:4px 10px;margin-right:9px}.task p{max-width:86ch}.proof,.proposal,blockquote,pre{border-radius:12px}
+:focus-visible{outline:3px solid #a35f26;outline-offset:3px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero p{max-width:100%}.hero .weave{opacity:.3}.stat{padding:12px;font-size:13px}.stat strong{font-size:26px}.meta small{font-size:10px}nav a{font-size:13px;padding:6px 9px}.task summary small{float:none;display:block;margin-top:6px}.brand{font-size:18px}}
+@media print{body{background:white;font-size:10pt}main,.top{width:100%}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero h1,.hero .stat strong{color:#241f17}.hero h1{font-size:32px}.hero p{max-width:100%}.hero .weave{opacity:.45}.hero .meta{gap:6px}.hero small{font-size:9px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding:8px;font-size:11px}.stat strong{font-size:22px}h2,summary{break-after:avoid}details{break-inside:auto}.task,.hero{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+ .run-record{background:linear-gradient(125deg,#f4e7d0,#f9f6ed);border:1px solid #e6d9c6;border-radius:23px;padding:clamp(14px,2.2vw,30px);margin:24px 0}
+.run-record h2{margin:0}.run-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(205px,48%)),1fr));gap:10px;margin:18px 0}
+.run-step{padding:16px;background:#ffffffda;border-radius:15px;border:1px solid #fff;display:grid;gap:6px;align-content:start}
+.run-step strong{font-size:17px;letter-spacing:-.03em}.run-step span,.run-record p{color:#524939;font-size:14px}.run-record details{margin-top:8px}
+.visit-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.visit-filter input,.visit-filter select{flex:1 1 145px;min-width:0;width:100%;padding:10px;border:1px solid #dddaf1;background:white;border-radius:10px;font:inherit;color:#302653}.visit-filter output{font:500 13px system-ui;color:#524783}.visit[hidden]{display:none}
+.visit{padding:12px;background:#ffffffc9;border-radius:15px;overflow-wrap:anywhere}.visit>summary{display:block;cursor:pointer}.visit>summary strong{font-size:14px}.visit>summary strong:before{content:"+";margin-right:8px;color:#85421a}.visit[open]>summary strong:before{content:"-"}
+.devices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}@media(max-width:600px){.devices{grid-template-columns:1fr}.devices .device{display:flex;justify-content:space-between;gap:6px}}.device{background:#f3ecdf;color:#513d26;border-radius:10px;padding:9px;font-size:13px}.device small{display:block;font-weight:650;font-size:12px}.device .visual-warning{color:#824510;background:#fff2db;border-radius:5px;padding:3px 5px;margin-top:4px}.device{flex-wrap:wrap}.device.complete{background:#e2f6f1;color:#105e54}.device.review{background:#fff0dd;color:#8a4700}.device.failed{background:#ffe5e7;color:#923945}
+</style></head>
+<body id="start"><div class="top"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#27251f"/><path d="M20 7a10.4 10.4 0 1 0 6.8 14M19 13a4.8 4.8 0 1 0 2 7" stroke="white" fill="none" stroke-width="2.7" stroke-linecap="round"/><circle cx="26" cy="11" r="3" fill="#f2bb71"/></svg>Crawlumo</div><!--TOOLS--></div>
+<main><!--BODY--><footer id="end">Crawlumo 0.2 · Local audit. Reports may contain confidential information. This report does not predict search rankings or AI answers.</footer></main>
+<script>
+const bind=(id,selector,read)=>{const input=document.getElementById(id)
+if(input)input.oninput=()=>document.querySelectorAll(selector).forEach(el=>el.hidden=!read(el).toLowerCase().includes(input.value.toLowerCase()))}
+bind("query","article",el=>el.querySelector("h2").textContent+" "+el.querySelector("small").textContent)
+bind("search-proof",".proof",el=>el.textContent)
+const visitURL=document.getElementById("visit-url"),visitState=document.getElementById("visit-state")
+if(visitURL && visitState){
+ const visits=[...document.querySelectorAll(".visit")]
+ function filterVisits(){
+  let count=0
+  for(const visit of visits){
+   const states=visit.dataset.states.split(" "), filter=visitState.value
+   const complete=states.every(v=>v==="complete")
+   const matches=!filter||(filter==="visual"?visit.dataset.visual==="1":filter==="attention"?!complete:filter==="complete"?complete:states.includes(filter))
+   visit.hidden=!matches||!visit.querySelector("strong").textContent.toLowerCase().includes(visitURL.value.trim().toLowerCase())
+   if(!visit.hidden)count++
+  }
+  document.getElementById("visit-count").textContent=count+" / "+visits.length
+ }
+ visitURL.oninput=visitState.onchange=filterVisits
+ filterVisits()
+}
+document.querySelectorAll('a[href^="#r"]').forEach(a=>a.addEventListener("click",()=>{
+ const box=document.getElementById("search-proof")
+ if(box){box.value="";box.dispatchEvent(new Event("input"))}
+}))
+bind("filter",".answer",el=>el.textContent)
+const statusSelect=document.getElementById("status")
+if(statusSelect)statusSelect.oninput=e=>{
+document.querySelectorAll("[data-status]").forEach(el=>el.hidden=Boolean(e.target.value)&&el.dataset.status!==e.target.value)
+if(e.target.value)document.querySelectorAll(".rules").forEach(el=>el.open=true)
+}
+const printButton=document.getElementById("print")
+if(printButton)printButton.onclick=()=>print()
+let opened=[]
+onbeforeprint=()=>{opened=[...document.querySelectorAll(".task:not([open]),.response:not([open]),.rules:not([open]),details[data-status=fail]:not([open])")];opened.forEach(el=>el.open=true)}
+onafterprint=()=>opened.forEach(el=>el.open=false)
+const finder=document.getElementById('find-response')
+if(finder){
+ const fields=['model','mode','result'].map(k=>[k,document.getElementById('by-'+k)])
+ function refresh(){
+ let n=0
+ document.querySelectorAll('.transcript').forEach(card=>{
+ const title=card.querySelector('h3').textContent
+ const entries=[...card.querySelectorAll('.response')]
+ entries.forEach(entry=>{
+ entry.hidden=fields.some(([key,input])=>input.value&&input.value!==entry.dataset[key])||!(title+' '+entry.textContent).toLowerCase().includes(finder.value.toLowerCase())
+ if(!entry.hidden)n++
+ })
+ card.hidden=entries.length>0&&entries.every(x=>x.hidden)
+ })
+ document.getElementById('found').textContent='Records shown · '+n
+ }
+ fields.forEach(([,input])=>input.onchange=refresh)
+ finder.oninput=refresh
+ refresh()
+}
+</script></body></html>
