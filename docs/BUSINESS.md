@@ -25,9 +25,9 @@ Use an independent reviewer where possible. A model can repeat its own mistakes.
 
 ## Data and interpretation
 
-- [panel.json](examples/panel.json) defines the panel, locale, region, 1–15 brands and 1–50 questions. Put the subject first. Each brand has a name, domain and optional aliases. Use distinct names and domains.
+- [panel.json](../examples/panel.json) defines the panel, locale, region, 1–15 brands and 1–50 questions. Put the subject first. Each brand has a name, domain and optional aliases. Use distinct names and domains.
 - Use category questions for comparisons. A brand named in a question can influence the answer. Include a literal excerpt in the evidence field of a brand question where relevant.
-- [responses.json](examples/responses.json) contains the model, version, mode, origin, question, date, trial and answer status. Keep different runs identifiable. Use explicit unavailable records for failed attempts. An empty citations array means no citations were observed. An omitted list means unknown.
+- [responses.json](../examples/responses.json) contains the model, version, mode, origin, question, date, trial and answer status. Keep different runs identifiable. Use explicit unavailable records for failed attempts. An empty citations array means no citations were observed. An omitted list means unknown.
 - A review points to a numbered block in the same context snapshot. Verify both quotes. When you edit the page, generate a new review against the new context. Never copy an old review to a new snapshot.
 - In the report, compare identical panels, dates, regions, modes and model versions. Inspect missing attempts and denominators. A single citation or matched claim cannot establish the accuracy of the entire answer.
 - Keep exported reports private. The output can include original answers, excerpts and source URLs. See [privacy](PRIVACY.md) and [search capture](SEARCH.md).

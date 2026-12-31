@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.meriloop/crawlumo",
+  "title": "Crawlumo",
+  "description": "Audit HTML, crawler access and site evidence. Generate repair plans and compare reports locally.",
+  "repository": {
+    "url": "https://github.com/meriloop/Crawlumo",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/meriloop/Crawlumo/releases/download/v0.2.0/crawlumo-0.2.0.mcpb",
+      "fileSha256": "aca3c548de0729ecc74f07c95d57d2269cebe45ae055414b4b5445cb46e0c102",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

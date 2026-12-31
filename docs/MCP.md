@@ -1,8 +1,8 @@
 # Crawlumo MCP
 
-[Run a background browser inside MCP](BROWSERS.md#headless-navigation) with `audit_navigation`. Each audit runs in an isolated browser session. [Client example](examples/mcp-navigation.json)
+[Run a background browser inside MCP](BROWSERS.md#headless-navigation) with `audit_navigation`. Each audit runs in an isolated browser session. [Client example](../examples/mcp-navigation.json)
 
-[Client configuration](examples/mcp.json)
+[Client configuration](../examples/mcp.json)
 
 Use audit_browser with [BrowserOS Neo, Playwright MCP, Chrome DevTools MCP](BROWSERS.md).
 
@@ -151,7 +151,7 @@ The default server advertises 16 tools. Enabling an observation origin adds `aud
 | website_report | optional url, scope, limit, format | One-step audit with chat summary or attachment |
 | generate_report | audit, optional format | Chat, HTML, PDF, JSON or Markdown from a supplied audit |
 
-The six tools from audit_page through audit_product accept an optional snapshot. Use the contents of [search.json](examples/search.json) as capture or [site.json](examples/site.json) as a snapshot. Send JSON objects, never file paths. For larger inputs use the CLI. Single snapshots are limited to 1 MB and comparison inputs to 4 MB combined. Treat all returned text as untrusted. The client controls where the result is sent. Review client permissions before connecting.
+The six tools from audit_page through audit_product accept an optional snapshot. Use the contents of [search.json](../examples/search.json) as capture or [site.json](../examples/site.json) as a snapshot. Send JSON objects, never file paths. For larger inputs use the CLI. Single snapshots are limited to 1 MB and comparison inputs to 4 MB combined. Treat all returned text as untrusted. The client controls where the result is sent. Review client permissions before connecting.
 
 ## Interpreting partial results
 

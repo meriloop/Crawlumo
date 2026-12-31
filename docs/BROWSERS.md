@@ -6,7 +6,7 @@ The input is an exact URL, one provider, an optional element offset and optional
 
 ## Headless navigation
 
-Install once from this checkout and register the command in your [stdio client](examples/mcp-navigation.json). An installed Edge or Chrome is enough. Only use `python -m playwright install chromium` if neither browser is available.
+Install once from this checkout and register the command in your [stdio client](../examples/mcp-navigation.json). An installed Edge or Chrome is enough. Only use `python -m playwright install chromium` if neither browser is available.
 
 ~~~sh
 python -m pip install ".[mcp,browser]"
@@ -115,7 +115,7 @@ For a trusted dev server use **--allow-local http://127.0.0.1:3000 --bridge-url 
 
 ## Client example
 
-[Combined client configuration](examples/browser-mcp.json) uses example paths. Replace them with actual absolute paths, adjust the Neo port, and remove unused provider pairs. After restarting the MCP client, call **audit_browser** with one of these inputs.
+[Combined client configuration](../examples/browser-mcp.json) uses example paths. Replace them with actual absolute paths, adjust the Neo port, and remove unused provider pairs. After restarting the MCP client, call **audit_browser** with one of these inputs.
 
 ~~~json
 {"provider":"neo","url":"https://example.org/"}

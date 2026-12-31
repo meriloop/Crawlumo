@@ -4,3 +4,4 @@ include LICENSE
 recursive-include examples *.json
 recursive-include tests *.py *.csv
 include docs/report.png
+include docs/*.md docs/crawlumo.svg

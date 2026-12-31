@@ -6,7 +6,7 @@ Capture the exact question, answers and citation panels from a search session. C
 
 1. Ask one identical question in new conversations with web search enabled. Record the date, language, region and model version where visible.
 2. Save the complete answer, the visible search indicator and the list of citations. Keep ordinary hyperlinks separate from attached citations. Record unavailable attempts.
-3. Supply a JSON capture to the MCP tool or CLI. [search.json](examples/search.json) contains fictional examples.
+3. Supply a JSON capture to the MCP tool or CLI. [search.json](../examples/search.json) contains fictional examples.
 4. Review the exact wording. For automatic recommendation extraction, request one line per choice using “I recommend BRAND because REASON.” Other phrasing can still yield mentions. A mention alone does not establish endorsement.
 5. Inspect each footnote and confirm that it actually supports the stated reason. A source can refer to a comparison or a competitor. Never infer hidden ranking criteria from this report.
 

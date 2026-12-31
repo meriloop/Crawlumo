@@ -1,0 +1,29 @@
+name: Publish MCP listing
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'meriloop/Crawlumo' && github.ref == 'refs/heads/main' && github.actor == 'meriloop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify bundle and publish with GitHub OIDC
+        working-directory: .github/mcp
+        run: |
+          set -euo pipefail
+          url=$(jq -er '.packages[0].identifier' server.json)
+          hash=$(jq -er '.packages[0].fileSha256' server.json)
+          [[ "$url" == https://github.com/meriloop/Crawlumo/releases/download/* ]]
+          curl -fsSL --retry 3 "$url" -o bundle.mcpb
+          echo "$hash  bundle.mcpb" | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.63/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "f941fe70294f400d98705b584c889d68172409eca22b392cc1e0a59eaf2ae043  publisher.tar.gz" | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
