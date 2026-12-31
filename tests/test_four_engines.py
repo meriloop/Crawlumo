@@ -52,7 +52,7 @@ def test_resource_queries_remain_bounded(monkeypatch):
     assert res.attempts == 2
 
 
-@pytest.mark.parametrize("engine", ["firefox", "webkit"])
+@pytest.mark.parametrize("engine", ["chromium", "firefox", "webkit"])
 def test_isolated_browser(tmp_path, monkeypatch, engine):
     if os.environ.get("CRAWLUMO_TEST_" + engine.upper()) != "1":
         pytest.skip("Optional browser integration")
@@ -106,8 +106,10 @@ def test_isolated_browser(tmp_path, monkeypatch, engine):
             thread.join()
     b = page["browser"]
     assert page["dom"] == "observed", b.get("error")
-    assert b["engine"] == engine and b["network_mode"] == "deny_proxy"
-    assert b["mobile_viewport"] == (engine == "webkit")
+    assert b["engine"] == engine and b["network_mode"] == (
+        "offline" if engine == "chromium" else "deny_proxy"
+    )
+    assert b["mobile_viewport"] == (engine != "firefox")
     assert b["visible_excerpt"] == "Rendered"
     assert b["loaded"]["script"] == 1
     assert set(seen) == {"/", "/robots.txt", "/ok.js"}

@@ -13,6 +13,18 @@ import httpx
 from .contract import now
 from .responsive import MEASURE, assess
 
+
+def _mcp_errors():
+    """Allow snapshot parsing with lightweight clients without the optional SDK."""
+    try:
+        from mcp.shared.exceptions import McpError
+    except ModuleNotFoundError as exc:
+        if exc.name != "mcp":
+            raise
+        return ()
+    return (McpError,)
+
+
 NAMES = {
     "neo": "browseros-neo",
     "playwright": "Playwright",
@@ -222,7 +234,6 @@ def control_records(lines):
 async def verify_graphic_controls(call, url, tree, *, neo_depths=None, dom=None):
     """The AI snapshot can omit a name repeated by a child. Ask the same
     provider for the control's own name at the child depth boundary."""
-    from mcp.shared.exceptions import McpError
 
     lines = snapshot_lines(tree, url) if neo_depths is None else tree.splitlines()
     groups = {}
@@ -299,7 +310,7 @@ async def verify_graphic_controls(call, url, tree, *, neo_depths=None, dom=None)
                 response = await asyncio.wait_for(
                     call("browser_snapshot", depth=depth), 5
                 )
-            except (ValueError, asyncio.TimeoutError, McpError):
+            except (ValueError, asyncio.TimeoutError, *_mcp_errors()):
                 continue
             records = control_records(snapshot_lines(response, url))
         for ref, index, role, icon, original_indent in groups[depth]:
@@ -1443,7 +1454,6 @@ ELEMENT_RECT = """el=>{
 
 
 async def devtools_bounds(call, tab, url, tree, dom):
-    from mcp.shared.exceptions import McpError
 
     controls = re.findall(
         r'(?m)^[ \t]*uid=([0-9]+_[0-9]+) (?:button|heading|link|tab) ("(?:[^"\\\n]|\\.)*")',
@@ -1499,7 +1509,7 @@ async def devtools_bounds(call, tab, url, tree, dom):
         values = json.JSONDecoder().raw_decode(raw.split("```json\n", 1)[1].lstrip())[0]
         if isinstance(values, list) and len(values) == len(refs):
             return dict(zip(refs, values))
-    except (ValueError, IndexError, asyncio.TimeoutError, McpError):
+    except (ValueError, IndexError, asyncio.TimeoutError, *_mcp_errors()):
         pass
     return {}
 
@@ -1531,11 +1541,10 @@ async def playwright_pair(call, probe, url):
     if not raw.startswith("### Result\n"):
         raise ValueError("Unexpected result")
     dom = json.JSONDecoder().raw_decode(raw[len("### Result\n") :].lstrip())[0]
-    from mcp.shared.exceptions import McpError
 
     try:
         tree = await call("browser_snapshot", boxes=True)
-    except (ValueError, McpError):
+    except (ValueError, *_mcp_errors()):
         tree = await call("browser_snapshot")
     if "- Page URL: " + url not in tree.splitlines():
         raise ValueError("Snapshot URL mismatch")

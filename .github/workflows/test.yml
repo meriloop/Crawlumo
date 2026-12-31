@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.11", "3.14"]
     steps:
@@ -58,6 +59,22 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install ".[test,browser,mcp]"
       - run: python -m playwright install --with-deps chromium firefox webkit
+      - name: Verify sandboxed Chromium startup
+        run: |
+          if grep -qx 1 /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null; then
+            # Only the Playwright shell needs user namespaces on restricted runners.
+            sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          profile crawlumo-shell /home/runner/.cache/ms-playwright/chromium_headless_shell-*/**/chrome-headless-shell flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          fi
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as api:
+              api.chromium.launch(chromium_sandbox=True).close()
+          PY
       - run: python -m pytest -q
         env:
           CRAWLUMO_BROWSER: "1"
